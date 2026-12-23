@@ -1,15 +1,20 @@
 
+import os
+
 import requests
 
 from app.schemas import HouseFeatures
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
+# Adresse Ollama configurable selon l'environnement
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://localhost:11434/api/chat",
+)
 
 MODEL_NAME = "qwen2.5:1.5b"
 
 
 def extract_raw_features(message: str) -> str:
-
     prompt = f"""
     Tu es un assistant immobilier.
 
@@ -33,13 +38,13 @@ def extract_raw_features(message: str) -> str:
         ],
         "stream": False,
         "format": "json",
-        "options": {"temperature": 0}
+        "options": {"temperature": 0},
     }
 
     response = requests.post(
         OLLAMA_URL,
         json=payload,
-        timeout=120
+        timeout=120,
     )
 
     response.raise_for_status()
@@ -48,14 +53,12 @@ def extract_raw_features(message: str) -> str:
 
 
 def extract_features(message: str) -> HouseFeatures:
-
     raw = extract_raw_features(message)
 
     return HouseFeatures.model_validate_json(raw)
 
 
 if __name__ == "__main__":
-
     text = (
         "Maison à Maarif de 120 m2, 3 chambres, "
         "2 salles de bain, 10 ans, à 5.5 km du centre."
