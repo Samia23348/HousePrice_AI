@@ -1,0 +1,12 @@
+
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+requests==2.34.2
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.7.2
+joblib==1.5.2
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.6

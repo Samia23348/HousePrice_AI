@@ -3,3 +3,25 @@ mlartifacts/
 mlflow.db
 __pycache__/
 *.pyc
+
+# Environnements virtuels
+.venv/
+.venv312/
+
+# Fichiers temporaires Python et tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Fichiers temporaires DVC
+.dvc/tmp/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# Résultats et données MLflow
+mlruns/
+
+!.env.example
